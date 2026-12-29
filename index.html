@@ -6,6 +6,13 @@
 <meta name="theme-color" content="#0A0C0F" />
 <title>Himanshu Khudriya — Data Science &amp; Analytics</title>
 <meta name="description" content="Himanshu Khudriya — Data Science &amp; Analytics portfolio. Python, SQL, Excel, Tableau, Power BI." />
+<link rel="canonical" href="https://jskdatascienceservices-create.github.io/portfolio-website/" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230A0C0F'/><circle cx='16' cy='16' r='7' fill='%232FE0C8'/></svg>" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jskdatascienceservices-create.github.io/portfolio-website/" />
+<meta property="og:title" content="Himanshu Khudriya — Data Science &amp; Analytics" />
+<meta property="og:description" content="B.Tech ECE student building toward analytics and applied data science — Python, SQL, Excel, Tableau, Power BI." />
+<meta name="twitter:card" content="summary" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -66,12 +73,20 @@
   .navlinks a{transition:color .2s ease;}
   .navlinks a:hover{color:var(--accent);}
   .navlinks span.num{color:var(--accent-2); font-family:var(--font-mono); margin-right:6px; font-size:11px;}
-  @media (max-width:720px){ .navlinks{display:none;} }
+  .brand-short{display:none;}
+  /* Keep nav usable on phones instead of hiding it outright */
+  @media (max-width:720px){
+    .brand-full{display:none;}
+    .brand-short{display:inline;}
+    .navlinks{gap:13px; font-size:11px; letter-spacing:0;}
+    .navlinks span.num{display:none;}
+  }
 
   /* ---------- Hero ---------- */
   .hero{
     position:relative;
     min-height:100vh;
+    min-height:100svh; /* avoids the mobile address-bar height jump */
     display:flex; flex-direction:column; justify-content:center;
     padding-top:64px;
     overflow:hidden;
@@ -123,10 +138,13 @@
     line-height:0.98; letter-spacing:-0.02em;
     opacity:0; animation:fadeUp .8s ease forwards .3s;
   }
-  h1.name .callsign{
-    color:var(--text-dim); font-weight:500; font-size:0.32em;
+  .callsign{
+    color:var(--text-dim); font-weight:500;
+    /* 0.32 x the h1 clamp, now that it is a sibling rather than a child */
+    font-size:clamp(0.832rem, 2.56vw, 1.984rem);
     display:block; letter-spacing:0.1em; margin-top:10px;
     font-family:var(--font-mono); text-transform:uppercase;
+    opacity:0; animation:fadeUp .8s ease forwards .3s;
   }
   .hero-tagline{
     margin-top:26px; max-width:560px;
@@ -161,6 +179,7 @@
 
   /* ---------- Section shell ---------- */
   section{padding:120px 0; position:relative;}
+  section[id]{scroll-margin-top:84px;} /* clear the 64px fixed header on anchor jumps */
   .section-head{display:flex; align-items:baseline; gap:18px; margin-bottom:56px;}
   .section-num{font-family:var(--font-mono); color:var(--accent-2); font-size:14px;}
   .section-title{font-family:var(--font-display); font-weight:700; font-size:clamp(1.7rem,3.4vw,2.4rem); letter-spacing:-0.01em;}
@@ -238,12 +257,17 @@
 
   :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
 </style>
+<noscript><style>
+  /* Without JS the IntersectionObserver never fires, so show everything up front */
+  .reveal{opacity:1; transform:none;}
+  .skill .meter-fill{width:var(--w);}
+</style></noscript>
 </head>
 <body>
 
 <header>
   <nav class="wrap">
-    <div class="brand"><span class="brand-dot"></span>HIMANSHU KHUDRIYA</div>
+    <a class="brand" href="#top"><span class="brand-dot"></span><span class="brand-full">HIMANSHU KHUDRIYA</span><span class="brand-short">H.K.</span></a>
     <div class="navlinks">
       <a href="#about"><span class="num">01</span>About</a>
       <a href="#skills"><span class="num">02</span>Skills</a>
@@ -254,7 +278,7 @@
   </nav>
 </header>
 
-<section class="hero">
+<section class="hero" id="top">
   <div class="hero-portrait" role="img" aria-label="Portrait of Himanshu Khudriya"></div>
   <svg class="hero-trace" viewBox="0 0 1200 800" preserveAspectRatio="none">
     <path class="p1" d="M -50,620 C 150,560 220,700 400,650 C 560,610 600,420 780,440 C 950,460 980,300 1180,250" />
@@ -262,7 +286,8 @@
   </svg>
   <div class="wrap hero-inner">
     <div class="eyebrow">Data Science &amp; Analytics</div>
-    <h1 class="name">Himanshu Khudriya<span class="callsign">Data-Driven, Always in Motion</span></h1>
+    <h1 class="name">Himanshu Khudriya</h1>
+    <div class="callsign">Data-Driven, Always in Motion</div>
     <p class="hero-tagline">B.Tech Electronics &amp; Communication Engineering student building toward a career in <strong>analytics and applied data science</strong> — turning raw datasets into decisions with Python, SQL, Excel, Tableau, and Power BI.</p>
     <div class="hero-cta">
       <a href="#projects" class="btn btn-primary">View Projects →</a>
@@ -283,13 +308,14 @@
       <div class="about-text reveal">
         <p>I'm a third-year <strong>B.Tech ECE student</strong> at M.L.V. Textile and Engineering College, Bhilwara, Rajasthan — but most of my recent hours have gone into data, not circuits.</p>
         <p>Over the past several months I've built a working toolkit across <strong>Python, SQL, Excel, Tableau, and Power BI</strong>, applying it to real datasets rather than just tutorials — from expedition records to e-commerce funnels to manufacturing efficiency data.</p>
-        <p>Alongside the technical work, I'm exploring <strong>entrepreneurship in B2B data services</strong>, aiming to bring analytics and AI-driven insight to Indian startups and SMEs that don't yet have in-house data teams.</p>
+        <p>Alongside the analysis work I've shipped a product. <strong>Loomvex</strong> is production-tracking software for the textile mills of Bhilwara — built, sold, and supported by me alone under JSK DataX Services. It's one answer to a gap I keep running into: Indian SMEs that need analytics but have no in-house data team.</p>
       </div>
       <div class="stat-panel reveal">
         <div class="stat-row"><span class="k">Base</span><span class="v">Bhilwara, Rajasthan</span></div>
         <div class="stat-row"><span class="k">Program</span><span class="v">B.Tech ECE — Year 3</span></div>
         <div class="stat-row"><span class="k">Focus</span><span class="v">Data Science &amp; Analytics</span></div>
         <div class="stat-row"><span class="k">Certified</span><span class="v">Internshala, Jul 2026</span></div>
+        <div class="stat-row"><span class="k">Building</span><span class="v">Loomvex — JSK DataX</span></div>
         <div class="stat-row"><span class="k">Status</span><span class="v">Open to opportunities</span></div>
       </div>
     </div>
@@ -325,6 +351,22 @@
       <div class="project reveal">
         <div class="project-idx">P.01</div>
         <div>
+          <div class="project-name">Loomvex — Production Tracking for Textile Mills</div>
+          <div class="project-meta"><span class="tag">Next.js</span><span class="tag">SaaS</span><span class="tag">Dashboards</span></div>
+          <div class="project-body">
+            <div class="pb-block"><div class="pb-label">Problem</div><div class="pb-text">Small weaving mills still log shift output on paper. By the time a loom running 4% defects surfaces in a report, it has been running that way for a week.</div></div>
+            <div class="pb-block"><div class="pb-label">Approach</div><div class="pb-text">Built and shipped the product solo — phone-based shift entry feeding a live dashboard of metres, defect %, revenue and target, with WhatsApp reports, per-loom defect alerts and yarn stock expressed as days remaining.</div></div>
+            <div class="pb-block"><div class="pb-label">Result</div><div class="pb-text">A live product on month-to-month plans, with Razorpay billing, encryption in transit and at rest, and per-mill row-level data isolation.</div></div>
+          </div>
+          <div class="project-links">
+            <a class="file-link" href="https://jsk-datax.vercel.app/" target="_blank" rel="noopener">Visit Live Site →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project reveal">
+        <div class="project-idx">P.02</div>
+        <div>
           <div class="project-name">Himalayan Expeditions Analysis</div>
           <div class="project-meta"><span class="tag">Tableau</span><span class="tag">Python</span></div>
           <div class="project-body">
@@ -339,7 +381,7 @@
       </div>
 
       <div class="project reveal">
-        <div class="project-idx">P.02</div>
+        <div class="project-idx">P.03</div>
         <div>
           <div class="project-name">E-Commerce Marketing Funnel Analysis</div>
           <div class="project-meta"><span class="tag">Excel</span><span class="tag">Tableau</span><span class="tag">Python</span></div>
@@ -355,7 +397,7 @@
       </div>
 
       <div class="project reveal">
-        <div class="project-idx">P.03</div>
+        <div class="project-idx">P.04</div>
         <div>
           <div class="project-name">ABG Motors Market Entry Classification</div>
           <div class="project-meta"><span class="tag">Logistic Regression</span><span class="tag">Excel</span></div>
@@ -364,14 +406,11 @@
             <div class="pb-block"><div class="pb-label">Approach</div><div class="pb-text">Capstone project — logistic regression modeling on customer data.</div></div>
             <div class="pb-block"><div class="pb-label">Result</div><div class="pb-text">Delivered as a multi-sheet Excel workbook with embedded charts.</div></div>
           </div>
-          <div class="project-links">
-            <a class="file-link" href="https://github.com/jskdatascienceservices-create/portfolio-website/blob/main/abg-motors-classification.xlsx" target="_blank" rel="noopener">View Workbook →</a>
-          </div>
         </div>
       </div>
 
       <div class="project reveal">
-        <div class="project-idx">P.04</div>
+        <div class="project-idx">P.05</div>
         <div>
           <div class="project-name">Manufacturing Productivity Dashboard</div>
           <div class="project-meta"><span class="tag">Excel</span><span class="tag">Tableau</span></div>
@@ -380,14 +419,11 @@
             <div class="pb-block"><div class="pb-label">Approach</div><div class="pb-text">Cleaned and restructured the data, unpivoted downtime records, corrected metrics.</div></div>
             <div class="pb-block"><div class="pb-label">Result</div><div class="pb-text">Tableau-ready dataset with accurate, trustworthy efficiency figures.</div></div>
           </div>
-          <div class="project-links">
-            <a class="file-link" href="https://github.com/jskdatascienceservices-create/portfolio-website/blob/main/manufacturing-dashboard.xlsx" target="_blank" rel="noopener">View Workbook →</a>
-          </div>
         </div>
       </div>
 
       <div class="project reveal">
-        <div class="project-idx">P.05</div>
+        <div class="project-idx">P.06</div>
         <div>
           <div class="project-name">DataCraft</div>
           <div class="project-meta"><span class="tag">HTML/CSS/JS</span><span class="tag">EdTech</span></div>
@@ -400,7 +436,7 @@
       </div>
 
       <div class="project reveal">
-        <div class="project-idx">P.06</div>
+        <div class="project-idx">P.07</div>
         <div>
           <div class="project-name">World CO2 Emissions &amp; Economic Indicators</div>
           <div class="project-meta"><span class="tag">Excel</span><span class="tag">Tableau</span><span class="tag">Python</span></div>
@@ -449,7 +485,7 @@
       <div class="contact-links">
         <a href="mailto:jskdatascienceservices@gmail.com" class="btn btn-primary">Email Me →</a>
         <a href="https://www.linkedin.com/in/himanshu-khudria-50943b350" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/your-username" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/jskdatascienceservices-create" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </div>
@@ -463,15 +499,20 @@
 <script>
   // Scroll reveal
   const revealEls = document.querySelectorAll('.reveal, .skill');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => io.observe(el));
+  if (!('IntersectionObserver' in window)) {
+    // Unsupported browser: reveal everything rather than leaving the page blank
+    revealEls.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  }
 </script>
 
 </body>

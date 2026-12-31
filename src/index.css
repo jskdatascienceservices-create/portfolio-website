@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0e0f12;
+  --color-ink-soft: #16181d;
+  --color-ink-line: #262a31;
+  --color-bone: #f2efe9;
+  --color-bone-dim: #8e8a82;
+  --color-flare: #ff5b1f;
+
+  --font-display: 'Anton', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    /* Lenis handles smooth scrolling; native smooth would fight it. */
+    scroll-behavior: auto;
+    background-color: var(--color-ink);
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Lenis requirement: let it own the scroll position. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--color-flare);
+    color: var(--color-ink);
+  }
+
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  section[id] { scroll-margin-top: 88px; }
+  section[tabindex='-1']:focus, main[tabindex='-1']:focus { outline: none; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-flare);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 0.85;
+  }
+}
+
+@utility display-xl {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.82;
+  letter-spacing: -0.005em;
+}
+
+/* Display lines get a little breathing room so condensed glyphs aren't cut. */
+.headline-clip {
+  display: block;
+  overflow: hidden;
+  padding: 0.12em 0 0.14em;
+  margin: -0.12em 0 -0.14em;
+}
+.hero-name { font-size: clamp(3rem, 18.3vw, 17rem); line-height: 0.96; }
+.hero-portrait { width: 78%; height: 69svh; }
+.hero-photo-shade {
+  background: linear-gradient(0deg, #0e0f12 0%, transparent 62%),
+    linear-gradient(90deg, #0e0f12 0%, transparent 35%);
+}
+.hero-orbit {
+  width: 62vw; height: 62vw; left: -27vw; top: -16vw;
+  border: 1px solid rgb(255 91 31 / 20%); border-radius: 50%;
+}
+.portrait-lens {
+  overflow: hidden;
+  mask-image: radial-gradient(circle, #000 48%, rgb(0 0 0 / 85%) 60%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, #000 48%, rgb(0 0 0 / 85%) 60%, transparent 72%);
+}
+.skip-link {
+  position: fixed; top: 12px; left: 12px; z-index: 120;
+  padding: 12px 18px; background: var(--color-bone); color: var(--color-ink);
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: translateY(0); }
+.menu-link { font-size: clamp(2.6rem, 7.8vw, 7.5rem); line-height: 1.08; }
+.menu-panel { min-height: 100%; }
+.journey-shell { padding: 6rem 0; }
+.journey-window { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 24px; }
+.journey-card { width: min(78vw, 350px); }
+.journey-media { aspect-ratio: 4 / 5; }
+.skill-fill { transform-origin: left; border-radius: 0 4px 4px 0; }
+@media (min-width: 768px) {
+  .hero-name { font-size: clamp(5rem, 13.8vw, 17rem); }
+  .hero-portrait { width: 48%; height: 100%; }
+  .hero-photo-shade {
+    background: linear-gradient(90deg, #0e0f12, transparent 45%),
+      linear-gradient(0deg, rgb(14 15 18 / 75%), transparent 40%);
+  }
+  .journey-window { scroll-padding-left: 40px; }
+}
+/* Pin only where a complete card fits. Short windows, touchscreens and reduced
+   motion keep the native, keyboard-accessible strip instead. */
+@media (min-width: 1024px) and (min-height: 700px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .journey-section { height: 100svh; overflow: hidden; }
+  .journey-shell { height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 100px 0 32px; }
+  .journey-window { overflow: visible; scroll-snap-type: none; }
+  .journey-card { width: clamp(260px, 26vw, 400px); }
+  .journey-media { aspect-ratio: auto; height: min(43svh, 480px); }
+}
+@media (forced-colors: active) {
+  .skill-fill { background: Highlight !important; }
+  .skill-track { border: 1px solid CanvasText; }
+}
+
+/* ---- Marquee (transform-only, so it stays on the compositor) ---- */
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee-left var(--marquee-duration, 28s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-paused {
+  animation-play-state: paused;
+}
+
+/* ---- Global reduced-motion guard ----------------------------------------
+ * Components also branch on prefers-reduced-motion in JS (via gsap.matchMedia)
+ * so that scroll-driven effects resolve to their finished state rather than
+ * simply snapping. This block is the backstop for pure-CSS motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+}
